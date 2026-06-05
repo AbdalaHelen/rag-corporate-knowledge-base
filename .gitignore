@@ -1,0 +1,15 @@
+# Ambiente virtual
+.venv/
+
+# Variáveis de ambiente
+.env
+
+# Banco vetorial local
+chroma_db/
+
+# Python
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
