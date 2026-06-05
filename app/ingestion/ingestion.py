@@ -1,28 +1,46 @@
 from pathlib import Path
+import re
+
 
 def load_document(file_path: str) -> str:
     return Path(file_path).read_text(
         encoding="utf-8"
     )
 
-def chunk_text(
-    text: str,
-    chunk_size: int = 1000
-):
-    paragraphs = text.split("\n\n")
+
+def chunk_text(text: str):
+
+    sections = re.split(
+        r'(?=^##\s)',
+        text,
+        flags=re.MULTILINE
+    )
 
     chunks = []
+
     current_chunk = ""
 
-    for paragraph in paragraphs:
+    for section in sections:
 
-        if len(current_chunk) + len(paragraph) < chunk_size:
-            current_chunk += paragraph + "\n\n"
+        section = section.strip()
+
+        if not section:
+            continue
+
+        if len(current_chunk) + len(section) < 1500:
+            current_chunk += "\n\n" + section
         else:
-            chunks.append(current_chunk.strip())
-            current_chunk = paragraph + "\n\n"
+
+            if current_chunk:
+                chunks.append(
+                    current_chunk.strip()
+                )
+
+            current_chunk = section
 
     if current_chunk:
-        chunks.append(current_chunk.strip())
+        chunks.append(
+            current_chunk.strip()
+        )
 
     return chunks
