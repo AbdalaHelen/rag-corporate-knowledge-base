@@ -1,0 +1,101 @@
+﻿id,category,level,question,expected_sources,top1_document,top3_documents,top1_correct,top3_correct,sources_expected_count,sources_retrieved_count,source_coverage,latency_seconds
+Q001,RH,N1,Como funciona o regime de trabalho da Helm Tech?,P01,FAQ RH,"FAQ RH, P01",False,True,1,1,1.0,0.5
+Q002,RH,N2,Moro em Fortaleza. Preciso comparecer regularmente ao escritório?,P01,P01,"P01, FAQ RH",True,True,1,1,1.0,0.408
+Q003,RH,N2,Posso trabalhar temporariamente de outro estado?,P01,P07,"P07, P01, FAQ RH",False,True,1,1,1.0,0.336
+Q004,RH,N1,A empresa fornece equipamentos para trabalho remoto?,P07,P07,"P07, P05, FAQ RH",True,True,1,1,1.0,0.362
+Q005,RH,N1,Tenho direito a day off no aniversário?,P02,P02,"P02, FAQ RH",True,True,1,1,1.0,0.405
+Q006,RH,N2,Como solicito férias?,P02,P02,"P02, FAQ RH",True,True,1,1,1.0,0.424
+Q007,RH,N1,Posso vender parte das minhas férias?,P02,P02,"P02, FAQ RH",True,True,1,1,1.0,0.371
+Q008,RH,N1,Como funciona o banco de horas?,P02,FAQ RH,"FAQ RH, P02",False,True,1,1,1.0,0.371
+Q009,RH,N1,Quantos dias de licença maternidade a empresa concede?,P02,P02,"P02, FAQ RH, P03",True,True,1,1,1.0,0.372
+Q010,RH,N1,Quantos dias de licença paternidade a empresa concede?,P02,P02,"P02, FAQ RH, P03",True,True,1,1,1.0,0.381
+Q011,RH,N2,O que acontece com meu banco de horas durante uma licença?,P02,FAQ RH,"FAQ RH, P02",False,True,1,1,1.0,0.352
+Q012,RH,N1,Qual o valor do Cartão Flex Benefícios?,P03,P03,"P03, FAQ RH",True,True,1,1,1.0,0.34
+Q013,RH,N1,Quando o crédito do Cartão Flex é realizado?,P03,FAQ RH,"FAQ RH, P03",False,True,1,1,1.0,0.343
+Q014,RH,N1,O saldo do Cartão Flex expira?,P03,FAQ RH,"FAQ RH, P03",False,True,1,1,1.0,0.38
+Q015,RH,N1,Existe desconto do colaborador para utilização do Cartão Flex?,P03,P03,"P03, FAQ RH",True,True,1,1,1.0,0.343
+Q016,RH,N2,Acabei de ter um filho. Posso incluí-lo como dependente no plano de saúde da empresa?,P03,P03,"P03, FAQ RH",True,True,1,1,1.0,0.427
+Q017,RH,N2,Meu filho tem 22 anos e está cursando faculdade. Posso mantê-lo como dependente no plano de saúde?,P03,P03,"P03, FAQ RH",True,True,1,1,1.0,0.359
+Q018,RH,N2,Meu filho tem 20 anos e está estudando. Ele pode continuar como dependente?,P03,P03,"P03, FAQ RH",True,True,1,1,1.0,0.396
+Q019,RH,N1,É necessário apresentar comprovante de matrícula para dependentes?,P03,P03,"P03, FAQ RH, P08",True,True,1,1,1.0,0.428
+Q020,RH,N1,Dependentes podem utilizar o Wellhub?,P03,FAQ RH,"FAQ RH, P03",False,True,1,1,1.0,0.342
+Q021,RH,N2,Já utilizei 3 sessões de apoio psicológico este mês. Posso agendar uma quarta sessão?,P03,FAQ RH,"FAQ RH, P03, P04",False,True,1,1,1.0,0.411
+Q022,RH,N1,As sessões de apoio psicológico acumulam para o mês seguinte?,P03,FAQ RH,"FAQ RH, P03",False,True,1,1,1.0,0.424
+Q023,RH,N1,"Posso solicitar auxílio para graduação, pós-graduação ou MBA?",P04,P04,"P04, FAQ RH",True,True,1,1,1.0,0.424
+Q024,RH,N1,Qual o valor máximo do auxílio educação?,P04,FAQ RH,"FAQ RH, P04",False,True,1,1,1.0,0.342
+Q025,RH,N2,Tenho 4 meses de empresa e quero solicitar auxílio educação. Já sou elegível?,P04,P04,"P04, FAQ RH",True,True,1,1,1.0,0.411
+Q026,RH,N1,Certificações profissionais podem ser reembolsadas?,P04,P04,P04,True,True,1,1,1.0,0.351
+Q027,RH,N2,Utilizei 8 horas de estudo este mês e preciso participar de mais um treinamento. Posso utilizar horas adicionais?,P04,P04,"P04, FAQ RH",True,True,1,1,1.0,0.397
+Q028,RH,N1,Com que frequência ocorre a avaliação de desempenho?,P10,P10,P10,True,True,1,1,1.0,0.432
+Q029,RH,N1,Como é calculada a nota da avaliação?,P10,P10,P10,True,True,1,1,1.0,0.33
+Q030,RH,N1,O que é um Plano de Desenvolvimento Individual (PDI)?,P10,P10,"P10, FAQ RH",True,True,1,1,1.0,0.33
+Q031,RH,N2,Tenho apenas 60 dias de empresa. Participarei da avaliação formal?,P10,FAQ RH,"FAQ RH, P10",False,True,1,1,1.0,0.418
+Q032,RH,N2,Tirei nota 2 na avaliação. Precisarei ter um PDI?,P10,P10,"P10, FAQ RH",True,True,1,1,1.0,0.408
+Q033,RH,N3,"Tirei nota 4 na avaliação, mas tenho apenas 10 meses no cargo. Posso ser promovido?",P10,FAQ RH,"FAQ RH, P10, P04",False,True,1,1,1.0,0.445
+Q034,RH,N3,Tenho 14 meses no cargo e nota 4 na avaliação. Estou automaticamente promovido?,P10,FAQ RH,"FAQ RH, P10, P04",False,True,1,1,1.0,0.412
+Q035,RH,N2,Posso contestar minha avaliação de desempenho?,P10,P10,P10,True,True,1,1,1.0,0.432
+Q036,TI,N1,Posso utilizar ferramentas de inteligência artificial para atividades corporativas?,P05,FAQ TI,"FAQ TI, P05, P07",False,True,1,1,1.0,0.364
+Q037,TI,N1,Posso utilizar qualquer ferramenta de IA disponível na internet?,P05,P05,"P05, FAQ TI, P07",True,True,1,1,1.0,0.331
+Q038,TI,N1,Posso inserir dados de clientes em ferramentas de IA?,P05,P05,"P05, FAQ TI",True,True,1,1,1.0,0.423
+Q039,TI,N1,Posso enviar código-fonte corporativo para uma ferramenta de IA?,P05,P05,"P05, FAQ TI",True,True,1,1,1.0,0.428
+Q040,TI,N1,O que devo fazer se suspeitar de um incidente de segurança?,P05,P05,"P05, FAQ TI",True,True,1,1,1.0,0.346
+Q041,TI,N1,O que é autenticação multifator (MFA)?,P05,P05,"P05, FAQ TI",True,True,1,1,1.0,0.334
+Q042,TI,N2,Solicitei um acesso administrativo. Precisarei utilizar MFA para acessar o sistema?,P05,P06,"P06, FAQ TI, P05",False,True,1,1,1.0,0.401
+Q043,TI,N1,Posso compartilhar minha senha com um colega?,P05,FAQ TI,"FAQ TI, P06, P05",False,True,1,1,1.0,0.449
+Q044,TI,N2,Recebi um e-mail suspeito com um link. O que devo fazer?,P05,FAQ TI,"FAQ TI, P05",False,True,1,1,1.0,0.425
+Q045,TI,N2,Recebi um e-mail solicitando minha senha corporativa. Posso informar?,P05,FAQ TI,"FAQ TI, P05",False,True,1,1,1.0,0.323
+Q046,TI,N2,Posso utilizar uma ferramenta de IA gratuita para resumir documentos internos?,P05,P05,"P05, FAQ TI, P07",True,True,1,1,1.0,0.373
+Q047,TI,N3,Posso copiar uma planilha contendo dados de clientes para uma ferramenta pública de IA?,P05,P05,"P05, FAQ TI",True,True,1,1,1.0,0.338
+Q048,TI,N1,O que devo fazer se esquecer minha senha?,PR01,FAQ TI,"FAQ TI, P05",False,False,1,0,0.0,0.349
+Q049,TI,N1,Quanto tempo leva um reset de senha?,PR01,FAQ TI,"FAQ TI, PR01, P05",False,True,1,1,1.0,0.325
+Q050,TI,N1,Minha conta foi bloqueada. O que devo fazer?,PR01,FAQ TI,"FAQ TI, P06",False,False,1,0,0.0,0.358
+Q051,TI,N1,Quanto tempo leva para desbloquear uma conta?,PR01,PR01,"PR01, FAQ TI, P06",True,True,1,1,1.0,0.4
+Q052,TI,N1,Como solicito acesso a um sistema corporativo?,"P06, PR01",P06,"P06, PR01, FAQ TI",True,True,2,2,1.0,0.419
+Q053,TI,N1,Quem pode solicitar acessos para mim?,PR01,P06,"P06, PR01",False,True,1,1,1.0,0.345
+Q054,TI,N1,Quem aprova um novo acesso?,P06,FAQ TI,"FAQ TI, P06, PR01",False,True,1,1,1.0,0.361
+Q055,TI,N1,Quanto tempo leva para criar um novo acesso?,PR01,FAQ TI,"FAQ TI, PR01, P06",False,True,1,1,1.0,0.312
+Q056,TI,N2,Preciso acessar um sistema que não faz parte das minhas atividades atuais. Como proceder?,"P06, PR01",P06,"P06, FAQ TI",True,True,2,1,0.5,0.421
+Q057,TI,N2,Fui promovido e preciso de novos acessos. O que devo fazer?,PR01,P06,"P06, FAQ TI",False,False,1,0,0.0,0.425
+Q058,TI,N1,Como solicito acesso administrativo?,P06,PR01,"PR01, P06, FAQ TI",False,True,1,1,1.0,0.446
+Q059,TI,N1,O que acontece quando um colaborador é desligado?,P06,FAQ TI,"FAQ TI, P07, P03",False,False,1,0,0.0,0.401
+Q060,TI,N3,Um colaborador desligado ainda deve manter acesso aos sistemas até o fim do mês?,P06,FAQ TI,"FAQ TI, P06",False,True,1,1,1.0,0.444
+Q061,TI,N2,Encontrei um software gratuito que ajudará no meu trabalho. Posso instalá-lo diretamente no notebook corporativo?,P07,P07,"P07, FAQ TI, P05",True,True,1,1,1.0,0.33
+Q062,TI,N1,Como solicito a instalação de um software?,"P07, PR01",P07,"P07, FAQ TI, PR01",True,True,2,2,1.0,0.391
+Q063,TI,N1,Posso utilizar softwares gratuitos baixados da internet?,P07,P07,"P07, FAQ TI, P05",True,True,1,1,1.0,0.362
+Q064,TI,N1,Quais equipamentos a empresa fornece?,P07,P07,"P07, P05",True,True,1,1,1.0,0.431
+Q065,TI,N1,Posso emprestar meu notebook corporativo para familiares?,P07,FAQ TI,"FAQ TI, P07",False,True,1,1,1.0,0.35
+Q066,TI,N1,O que devo fazer se meu notebook for roubado ou furtado?,P07,FAQ TI,"FAQ TI, P07",False,True,1,1,1.0,0.395
+Q067,TI,N2,Meu notebook foi roubado durante uma viagem. Qual o procedimento?,P07,P07,"P07, FAQ TI, P09",True,True,1,1,1.0,0.395
+Q068,TI,N1,Como solicito suporte técnico?,PR01,FAQ TI,"FAQ TI, P07, PR01",False,True,1,1,1.0,0.37
+Q069,TI,N1,O que é o Helm Service Desk (HSD)?,PR01,PR01,"PR01, FAQ TI, P06",True,True,1,1,1.0,0.335
+Q070,TI,N3,Posso compartilhar credenciais temporariamente com um colega enquanto estou de férias?,"P05, P06",P06,"P06, FAQ TI, P05",True,True,2,2,1.0,0.393
+Q071,Financeiro,N1,Posso solicitar reembolso de despesas realizadas em atividades corporativas?,P08,P08,"P08, FAQ Financeiro",True,True,1,1,1.0,0.438
+Q072,Financeiro,N1,Onde devo registrar uma solicitação de reembolso?,P08,P08,"P08, FAQ Financeiro",True,True,1,1,1.0,0.35
+Q073,Financeiro,N1,Qual o prazo para registrar uma despesa?,P08,P08,P08,True,True,1,1,1.0,0.338
+Q074,Financeiro,N1,Posso pedir reembolso de transporte por aplicativo?,P08,FAQ Financeiro,"FAQ Financeiro, P08",False,True,1,1,1.0,0.368
+Q075,Financeiro,N1,Posso pedir reembolso de táxi?,P08,FAQ Financeiro,"FAQ Financeiro, P08",False,True,1,1,1.0,0.359
+Q076,Financeiro,N1,Posso pedir reembolso de estacionamento?,P08,FAQ Financeiro,"FAQ Financeiro, P08",False,True,1,1,1.0,0.408
+Q077,Financeiro,N1,Posso utilizar meu veículo particular para atividades da empresa?,P08,FAQ Financeiro,"FAQ Financeiro, P08, P07",False,True,1,1,1.0,0.424
+Q078,Financeiro,N1,Como funciona o reembolso por quilometragem?,P08,FAQ Financeiro,"FAQ Financeiro, P08",False,True,1,1,1.0,0.43
+Q079,Financeiro,N1,Posso solicitar reembolso de hospedagem?,P08,FAQ Financeiro,"FAQ Financeiro, P09",False,False,1,0,0.0,0.341
+Q080,Financeiro,N2,Estou em São Paulo e o hotel custa R$ 750 por diária. Posso solicitar reembolso integral?,P08,FAQ Financeiro,"FAQ Financeiro, P08",False,True,1,1,1.0,0.327
+Q081,Financeiro,N1,Qual o limite de hospedagem em cidades que não são capitais?,P08,FAQ Financeiro,"FAQ Financeiro, P09, P08",False,True,1,1,1.0,0.332
+Q082,Financeiro,N1,Posso solicitar reembolso de alimentação durante viagens?,P08,FAQ Financeiro,"FAQ Financeiro, P08",False,True,1,1,1.0,0.357
+Q083,Financeiro,N2,Durante uma viagem corporativa gastei R$ 180 em alimentação. Posso solicitar reembolso integral?,P08,FAQ Financeiro,"FAQ Financeiro, P08",False,True,1,1,1.0,0.334
+Q084,Financeiro,N2,Posso solicitar reembolso da minha internet residencial?,"P08, P03",FAQ Financeiro,"FAQ Financeiro, P08",False,True,2,1,0.5,0.327
+Q085,Financeiro,N1,Quais comprovantes são aceitos para reembolso?,P08,P08,"P08, FAQ Financeiro",True,True,1,1,1.0,0.445
+Q086,Financeiro,N1,Em quanto tempo receberei meu reembolso?,P08,P08,"P08, FAQ Financeiro",True,True,1,1,1.0,0.421
+Q087,Financeiro,N2,Tenho uma viagem aprovada para a próxima semana. Posso solicitar um adiantamento para cobrir as despesas previstas?,P09,FAQ Financeiro,"FAQ Financeiro, P09",False,True,1,1,1.0,0.411
+Q088,Financeiro,N2,Vou realizar uma viagem internacional a trabalho. Preciso contratar seguro viagem?,P09,P09,"P09, FAQ Financeiro, P07",True,True,1,1,1.0,0.346
+Q089,Financeiro,N3,Posso ultrapassar o limite de hospedagem definido pela empresa?,P08,FAQ Financeiro,"FAQ Financeiro, P09, P08",False,True,1,1,1.0,0.334
+Q090,Financeiro,N3,Posso solicitar reembolso de internet residencial durante uma viagem de trabalho?,"P03, P08",FAQ Financeiro,"FAQ Financeiro, P07",False,False,2,0,0.0,0.349
+Q091,Multi-documento,N3,Preciso viajar para São Paulo para participar de uma reunião corporativa autorizada. Posso solicitar reembolso das despesas de viagem?,"P01, P08, P09",P08,"P08, FAQ Financeiro",True,True,3,1,0.333,0.339
+Q092,Multi-documento,N3,Posso solicitar reembolso da internet residencial utilizada para trabalho remoto?,"P03, P08",FAQ Financeiro,"FAQ Financeiro, P08, P01",False,True,2,1,0.5,0.368
+Q093,Multi-documento,N3,Estou em licença maternidade e possuo apenas 4 meses de empresa. Posso solicitar auxílio educação para um MBA?,"P02, P04",FAQ RH,"FAQ RH, P04",False,True,2,1,0.5,0.426
+Q094,Multi-documento,N3,Posso utilizar o auxílio educação para realizar uma certificação prevista em meu PDI?,"P04, P10",FAQ RH,"FAQ RH, P04",False,True,2,1,0.5,0.41
+Q095,Multi-documento,N3,Meu notebook corporativo foi roubado durante uma viagem de trabalho. O que devo fazer?,P07,P07,"P07, FAQ TI, P09",True,True,1,1,1.0,0.341
+Q096,Multi-documento,N3,Posso utilizar uma ferramenta pública de IA para analisar uma planilha contendo dados de clientes obtidos durante uma viagem comercial?,"P05, P09",P05,"P05, FAQ TI, P09",True,True,2,2,1.0,0.325
+Q097,Multi-documento,N3,Tenho nota 4 na avaliação de desempenho e desejo realizar um MBA. Posso solicitar auxílio educação?,"P04, P10",FAQ RH,"FAQ RH, P04",False,True,2,1,0.5,0.341
+Q098,Multi-documento,N3,Um colaborador desligado mantém acesso aos sistemas corporativos até devolver o notebook?,"P06, P07",FAQ TI,"FAQ TI, P07",False,True,2,1,0.5,0.382
+Q099,Multi-documento,N3,Posso compartilhar minha senha com um colega para que ele utilize meu notebook corporativo durante minhas férias?,"P05, P07",FAQ TI,"FAQ TI, P07",False,True,2,1,0.5,0.339
+Q100,Multi-documento,N3,Recebi um e-mail solicitando dados de clientes para atualização de cadastro. Posso utilizar uma ferramenta de IA para validar essas informações antes de responder?,"P05, FAQ TI",FAQ TI,"FAQ TI, P05",True,True,2,2,1.0,0.362
