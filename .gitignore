@@ -1,5 +1,6 @@
 # Ambiente virtual
 .venv/
+.venv-ragas/
 
 # Variáveis de ambiente
 .env

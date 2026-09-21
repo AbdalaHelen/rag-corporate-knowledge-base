@@ -1,9 +1,9 @@
 import time
-from pathlib import Path
 
 import pandas as pd
 
 from app.retrieval.retrieval import search
+from app.generation.generation import generate_answer
 
 
 # ==================================================
@@ -14,14 +14,27 @@ INPUT_FILE = (
     "data/evaluation/D01 - Dataset de Avaliação RAG – Helm Tech.xlsx"
 )
 
+# Durante o teste, use um arquivo separado.
+# Depois, para o experimento oficial, volte para:
+# golden_dataset_results_c1.csv
 OUTPUT_FILE = (
-    "data/evaluation/golden_dataset_results.csv"
+    "data/evaluation/golden_dataset_results_c1.csv"
 )
 
 TOP_K = 3
 
-# Tempo entre as perguntas para reduzir risco de 429
-DELAY_SECONDS = 1
+# Use 3 para teste.
+# Use None para executar as 100 perguntas.
+MAX_QUESTIONS = None
+
+# Tempo entre as perguntas para reduzir risco de 429/503
+DELAY_SECONDS = 2
+
+# Tentativas adicionais caso o Gemini retorne erro temporário
+MAX_GENERATION_RETRIES = 3
+
+# Tempo de espera entre tentativas de geração
+RETRY_DELAY_SECONDS = 10
 
 
 # ==================================================
@@ -32,9 +45,12 @@ df = pd.read_excel(
     INPUT_FILE
 )
 
+if MAX_QUESTIONS is not None:
+    df = df.head(MAX_QUESTIONS)
+
 print()
 print("=" * 80)
-print("AVALIAÇÃO DO GOLDEN DATASET")
+print("AVALIAÇÃO DO GOLDEN DATASET - C1")
 print("=" * 80)
 
 print(
@@ -56,8 +72,8 @@ results = []
 for index, row in df.iterrows():
 
     question_id = row["ID"]
-
     question = row["Pergunta"]
+    expected_answer = row["Resposta Esperada"]
 
     # Fonte pode conter uma ou mais fontes:
     #
@@ -76,17 +92,22 @@ for index, row in df.iterrows():
         f"{question_id}"
     )
 
-    start_time = time.time()
-
     try:
 
         # ==================================================
         # RETRIEVAL
         # ==================================================
 
+        retrieval_start_time = time.time()
+
         retrieval = search(
             question,
             top_k=TOP_K
+        )
+
+        latency_retrieval = (
+            time.time()
+            - retrieval_start_time
         )
 
         documents = retrieval[
@@ -98,6 +119,8 @@ for index, row in df.iterrows():
             for metadata in documents
         ]
 
+        # Remove documentos duplicados,
+        # preservando a ordem original.
         retrieved_documents = list(
             dict.fromkeys(
                 retrieved_documents
@@ -160,12 +183,76 @@ for index, row in df.iterrows():
         )
 
         # ==================================================
-        # LATÊNCIA
+        # CONTEXTO PARA GERAÇÃO
         # ==================================================
 
-        latency = (
+        context = "\n\n".join(
+            retrieval["documents"][0]
+        )
+
+        # ==================================================
+        # GERAÇÃO DA RESPOSTA
+        # ==================================================
+
+        generation_start_time = time.time()
+
+        generated_answer = None
+
+        for attempt in range(
+            1,
+            MAX_GENERATION_RETRIES + 1
+        ):
+
+            try:
+
+                generated_answer = generate_answer(
+                    question=question,
+                    context=context
+                )
+
+                break
+
+            except Exception as error:
+
+                print(
+                    f"  Erro na geração "
+                    f"(tentativa "
+                    f"{attempt}/"
+                    f"{MAX_GENERATION_RETRIES}):"
+                )
+
+                print(
+                    f"  {error}"
+                )
+
+                if attempt < MAX_GENERATION_RETRIES:
+
+                    print(
+                        f"  Aguardando "
+                        f"{RETRY_DELAY_SECONDS}s "
+                        f"antes de tentar novamente..."
+                    )
+
+                    time.sleep(
+                        RETRY_DELAY_SECONDS
+                    )
+
+                else:
+
+                    raise
+
+        latency_generation = (
             time.time()
-            - start_time
+            - generation_start_time
+        )
+
+        # ==================================================
+        # LATÊNCIA TOTAL
+        # ==================================================
+
+        latency_total = (
+            latency_retrieval
+            + latency_generation
         )
 
         # ==================================================
@@ -173,6 +260,10 @@ for index, row in df.iterrows():
         # ==================================================
 
         result = {
+
+            # ----------------------------------------------
+            # IDENTIFICAÇÃO
+            # ----------------------------------------------
 
             "id":
                 question_id,
@@ -186,10 +277,25 @@ for index, row in df.iterrows():
             "question":
                 question,
 
+            # ----------------------------------------------
+            # RESPOSTA ESPERADA
+            # ----------------------------------------------
+
+            "expected_answer":
+                expected_answer,
+
+            # ----------------------------------------------
+            # FONTES ESPERADAS
+            # ----------------------------------------------
+
             "expected_sources":
                 ", ".join(
                     expected_sources
                 ),
+
+            # ----------------------------------------------
+            # RETRIEVAL
+            # ----------------------------------------------
 
             "top1_document":
                 top1_document,
@@ -217,15 +323,74 @@ for index, row in df.iterrows():
                     3
                 ),
 
-            "latency_seconds":
+            # ----------------------------------------------
+            # CONTEXTO
+            # ----------------------------------------------
+
+            "retrieved_context":
+                context,
+
+            # ----------------------------------------------
+            # GERAÇÃO
+            # ----------------------------------------------
+
+            "generated_answer":
+                generated_answer,
+
+            # ----------------------------------------------
+            # LATÊNCIA
+            # ----------------------------------------------
+
+            "latency_retrieval":
                 round(
-                    latency,
+                    latency_retrieval,
+                    3
+                ),
+
+            "latency_generation":
+                round(
+                    latency_generation,
+                    3
+                ),
+
+            "latency_total":
+                round(
+                    latency_total,
                     3
                 )
         }
 
         results.append(
             result
+        )
+
+        # ==================================================
+        # RESULTADO DA PERGUNTA
+        # ==================================================
+
+        print(
+            f"  Retrieval: "
+            f"{latency_retrieval:.2f}s"
+        )
+
+        print(
+            f"  Geração: "
+            f"{latency_generation:.2f}s"
+        )
+
+        print(
+            f"  Total: "
+            f"{latency_total:.2f}s"
+        )
+
+        print(
+            f"  Top-1: "
+            f"{'OK' if top1_correct else 'ERRO'}"
+        )
+
+        print(
+            f"  Top-3: "
+            f"{'OK' if top3_correct else 'ERRO'}"
         )
 
     except Exception as error:
@@ -276,6 +441,10 @@ for index, row in df.iterrows():
         encoding="utf-8-sig"
     )
 
+    print(
+        f"  Resultado salvo."
+    )
+
     # ==================================================
     # DELAY
     # ==================================================
@@ -297,7 +466,7 @@ results_df = pd.DataFrame(
 
 
 # ==================================================
-# MÉTRICAS GERAIS
+# MÉTRICAS DE RETRIEVAL
 # ==================================================
 
 top1_accuracy = (
@@ -310,8 +479,18 @@ top3_accuracy = (
     .mean()
 )
 
-average_latency = (
-    results_df["latency_seconds"]
+average_retrieval_latency = (
+    results_df["latency_retrieval"]
+    .mean()
+)
+
+average_generation_latency = (
+    results_df["latency_generation"]
+    .mean()
+)
+
+average_total_latency = (
+    results_df["latency_total"]
     .mean()
 )
 
@@ -361,7 +540,7 @@ results_df.to_csv(
 
 print()
 print("=" * 80)
-print("RESULTADOS")
+print("RESULTADOS - C1")
 print("=" * 80)
 
 print(
@@ -380,8 +559,18 @@ print(
 )
 
 print(
-    f"Latência média: "
-    f"{average_latency:.2f}s"
+    f"Latência média retrieval: "
+    f"{average_retrieval_latency:.2f}s"
+)
+
+print(
+    f"Latência média geração: "
+    f"{average_generation_latency:.2f}s"
+)
+
+print(
+    f"Latência média total: "
+    f"{average_total_latency:.2f}s"
 )
 
 print(
@@ -396,7 +585,7 @@ print(
 
 print()
 print(
-    f"Arquivo salvo em:"
+    "Arquivo salvo em:"
 )
 
 print(
